@@ -1,0 +1,44 @@
+<!-- views/index.ejs -->
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= title %></title>
+  </head>
+  <body>
+    <h1><%= title %></h1>
+    <ul>
+      <% if (locals.users) {%>
+        <% users.forEach(user => { %>
+          <li>
+            <div>
+              <div>
+                ID: <%= user.id %>
+              </div>
+              <div>
+                Name: <%= user.firstName %> <%= user.lastName %>
+              </div>
+              <div>
+                Email: <%= user.email %>
+              </div>
+              <% if (user.age) { %>
+                <div>
+                  Age: <%= user.age %>
+                </div>
+              <% } %>
+              <% if (user.bio) { %>
+                <div>
+                  Bio: <%= user.bio %>
+                </div>
+              <% } %>
+            </div>
+            <a href="/<%= user.id %>/update">Update</a>
+            <form action="/<%= user.id %>/delete" method="POST" style="display: inline;">
+              <button type="submit" onclick="return confirm('Are you sure you want to delete user <%= `${user.firstName} ${user.lastName}` %>?')" >Delete</button>
+            </form>
+          </li>
+        <% }); %>
+      <% } %>
+    </ul>
+    <a href="/create">Create a user</a> or <a href="/search">Search a user</a>
+  </body>
+</html>

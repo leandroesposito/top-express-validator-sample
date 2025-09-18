@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><% title %></title>
+</head>
+<body>
+  <h1> <% title %></h1>
+  <%- include("partials/errors.ejs") %>
+  <form action="/search" method="GET">
+    <div>
+      <label for="firstName">First Name:</label>
+      <input type="text" name="firstName" id="firstName">
+    </div>
+    <div>
+      <label for="lastName">Last Name:</label>
+      <input type="text" name="lastName" id="lastName">
+    </div>
+    <div>
+      <label for="email">Email:</label>
+      <input type="text" name="email" id="email">
+    </div>
+    <button type="submit">Search</button>
+  </form>
+  <li>
+    <% if(locals.users) { %>
+      <% locals.users.forEach((user) => { %>
+        <li>
+            <div>
+              <div>
+                ID: <%= user.id %>
+              </div>
+              <div>
+                Name: <%= user.firstName %> <%= user.lastName %>
+              </div>
+              <div>
+                Email: <%= user.email %>
+              </div>
+              <% if (user.age) { %>
+                <div>
+                  Age: <%= user.age %>
+                </div>
+              <% } %>
+              <% if (user.bio) { %>
+                <div>
+                  Bio: <%= user.bio %>
+                </div>
+              <% } %>
+            </div>
+          </li>
+      <% }) %>
+    <% } %>
+    <a href="/">Back to home</a>
+  </li>
+</body>
+</html>
